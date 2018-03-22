@@ -128,6 +128,6 @@ Used phone - OnePlus 5 Android 8.0.0. Build number ONEPLUS A5000_23_180223.
 | Framework       | Time per injection|
 | --------------- |:-----------------:|
 | DirectInjection | 7ms               |
-| DroidInjector   | 10ms              |
-| Genetics        | 64ms              |
-| Cheeseknife     | 60ms              |
+| [DroidInjector](https://github.com/MAX-POLKOVNIK/DroidInjector)   | 10ms              |
+| [Genetics](https://github.com/mattleibow/Genetics)         | 64ms              |
+| [Cheeseknife](https://github.com/MarcelBraghetto/Cheeseknife)    | 60ms              |
