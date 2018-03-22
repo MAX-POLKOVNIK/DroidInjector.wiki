@@ -1,0 +1,133 @@
+# FILES
+
+### Layout
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
+              android:orientation="vertical" 
+              android:layout_width="match_parent" 
+              android:layout_height="match_parent">
+  <Button android:id="@+id/myButton" 
+          android:layout_width="match_parent" 
+          android:layout_height="wrap_content" 
+          android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText1"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText9"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+  <EditText android:id="@+id/myEditText11"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hello" />
+</LinearLayout>
+```
+
+### Activity
+
+```csharp
+namespace Polkovnik.DroidInjector.FodySample
+{
+    [Activity(Label = "Polkovnik.DroidInjector.FodySample", MainLauncher = true, Icon = "@mipmap/icon")]
+    public class MainActivity : Activity
+    {
+#pragma warning disable 649
+        [BindView(Resource.Id.myButton)] [Splice(Resource.Id.myButton)] [View] private Button _myButton;
+        [BindView(Resource.Id.myEditText1)] [Splice(Resource.Id.myEditText1)] [View] private EditText myEditText1;
+        [BindView(Resource.Id.myEditText2)] [Splice(Resource.Id.myEditText2)] [View] private EditText myEditText2;
+        [BindView(Resource.Id.myEditText3)] [Splice(Resource.Id.myEditText3)] [View] private EditText myEditText3;
+        [BindView(Resource.Id.myEditText4)] [Splice(Resource.Id.myEditText4)] [View] private EditText myEditText4;
+        [BindView(Resource.Id.myEditText5)] [Splice(Resource.Id.myEditText5)] [View] private EditText myEditText5;
+        [BindView(Resource.Id.myEditText6)] [Splice(Resource.Id.myEditText6)] [View] private EditText myEditText6;
+        [BindView(Resource.Id.myEditText7)] [Splice(Resource.Id.myEditText7)] [View] private EditText myEditText7;
+        [BindView(Resource.Id.myEditText8)] [Splice(Resource.Id.myEditText8)] [View] private EditText myEditText8;
+        [BindView(Resource.Id.myEditText9)] [Splice(Resource.Id.myEditText9)] [View] private EditText myEditText9;
+        [BindView(Resource.Id.myEditText10)][Splice(Resource.Id.myEditText10)] [View] private EditText myEditText10;
+        [BindView(Resource.Id.myEditText11)] [Splice(Resource.Id.myEditText11)] [View] private EditText myEditText11;
+#pragma warning restore 649
+
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            
+            SetContentView(Resource.Layout.main);
+            
+            var stopwatch = new Stopwatch();
+            stopwatch.Start();
+
+            //DirectInjection();
+            //Injector.InjectViews();
+            //Geneticist.Splice(this);
+            //Cheeseknife.Bind(this);
+
+            stopwatch.Stop();
+            Console.WriteLine($"TOTAL: {stopwatch.ElapsedMilliseconds} ms");
+
+            _myButton.Text = $"TOTAL: {stopwatch.ElapsedMilliseconds} ms";
+        }
+
+        private void DirectInjection()
+        {
+            _myButton = FindViewById<Button>(Resource.Id.myButton);
+            myEditText1 = FindViewById<EditText>(Resource.Id.myEditText1);
+            myEditText2 = FindViewById<EditText>(Resource.Id.myEditText2);
+            myEditText3 = FindViewById<EditText>(Resource.Id.myEditText3);
+            myEditText4 = FindViewById<EditText>(Resource.Id.myEditText4);
+            myEditText5 = FindViewById<EditText>(Resource.Id.myEditText5);
+            myEditText6 = FindViewById<EditText>(Resource.Id.myEditText6);
+            myEditText7 = FindViewById<EditText>(Resource.Id.myEditText7);
+            myEditText8 = FindViewById<EditText>(Resource.Id.myEditText8);
+            myEditText9 = FindViewById<EditText>(Resource.Id.myEditText9);
+            myEditText10 = FindViewById<EditText>(Resource.Id.myEditText10);
+            myEditText11 = FindViewById<EditText>(Resource.Id.myEditText11);
+        }
+    }
+}
+```
+
+# HOW TESTED?
+Uncomment one of four injection methods and run activity ten times.
+Used phone - OnePlus 5 Android 8.0.0. Build number ONEPLUS A5000_23_180223.
+
+# RESULTS
+| Framework       | Time per injection|
+| --------------- |:-----------------:|
+| DirectInjection | 7ms               |
+| DroidInjector   | 10ms              |
+| Genetics        | 64ms              |
+| Cheeseknife     | 60ms              |
