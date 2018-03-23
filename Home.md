@@ -43,7 +43,7 @@ public class TestActivity : Activity
   {
     Button viewById = (Button) view.FindViewById(Resource.Id.myButton);
     if (viewById == null)
-        throw new InjectorException("Can't find view for Android.Widget.Button Polkovnik.DroidInjector.FodyClassLibrarySample.TestActivity::_myButton()");
+        throw new InjectorException("Can't find view for _myButton");
     _myButton = viewById;
   }
 
