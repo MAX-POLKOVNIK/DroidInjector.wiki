@@ -56,5 +56,15 @@ public class TestActivity : Activity
 
 No magic, no reflection... 
 
-[Check out speed comparsion](https://github.com/MAX-POLKOVNIK/DroidInjector/wiki/View-injection-speed-benchmark)
+### Injection speed ([detailed](https://github.com/MAX-POLKOVNIK/DroidInjector/wiki/View-injection-speed-benchmark)):
+
+| Framework       | Injection time |
+| --------------- |:-----------------:|
+| DirectInjection | 7ms               |
+| [DroidInjector](https://github.com/MAX-POLKOVNIK/DroidInjector)   | 10ms              |
+| [Genetics](https://github.com/mattleibow/Genetics)         | 64ms              |
+| [Cheeseknife](https://github.com/MarcelBraghetto/Cheeseknife)    | 60ms              |
+
+
+
 
