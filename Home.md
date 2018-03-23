@@ -60,7 +60,7 @@ No magic, no reflection...
 
 | Framework       | Injection time |
 | --------------- |:-----------------:|
-| DirectInjection | 7ms               |
+| Using FindViewById | 7ms               |
 | [DroidInjector](https://github.com/MAX-POLKOVNIK/DroidInjector)   | 10ms              |
 | [Genetics](https://github.com/mattleibow/Genetics)         | 64ms              |
 | [Cheeseknife](https://github.com/MarcelBraghetto/Cheeseknife)    | 60ms              |
