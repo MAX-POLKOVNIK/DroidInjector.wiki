@@ -1,4 +1,3 @@
-Answer is very simple.
 This project uses [Fody](https://github.com/Fody/Fody) for weaving output assembly.
 
 In every file which contains class members marked with [View], [MenuItem], [ViewEvent] will be generated method to resolve or bind members.
